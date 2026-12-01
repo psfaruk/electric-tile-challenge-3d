@@ -50,6 +50,11 @@ hysteresis prevents rapid resolution oscillation. LOW remains fixed at 0.70.
 The saved graphics preference is never overwritten, and desktop/CI runs are
 not affected. This is a protective resolution adjustment, not a claim that
 all devices achieve a particular FPS; real-device profiling is still needed.
+**Known limitation:** Godot 4.3 does not expose a simple portable per-frame GPU
+utilization signal here, so FPS is only a proxy. A CPU-bound slowdown can also
+trigger a small resolution reduction even when GPU load is not the bottleneck;
+the bounded scale range and hysteresis limit the visual impact. Device testing
+must confirm whether this trade-off is beneficial on target phones.
 
 ## How to measure on your phone (user step)
 
