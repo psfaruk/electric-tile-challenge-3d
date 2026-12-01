@@ -32,6 +32,7 @@ var _cam_touch := {}
 var _prev_pinch := -1.0
 var _paused := false
 var _won := false
+var _adaptive_graphics: Node
 
 func _ready() -> void:
         level = GameState.load_level(level_id)
@@ -41,6 +42,13 @@ func _ready() -> void:
 
         Graphics.build_environment(self, quality)
         Graphics.apply_viewport(get_viewport(), quality)
+
+        # Android-only dynamic resolution guard. It never changes the user's
+        # selected preset or gameplay rules; it only scales 3D rendering down
+        # under sustained frame-time pressure and restores it with hysteresis.
+        _adaptive_graphics = preload("res://scripts/game/graphics_adaptive.gd").new()
+        add_child(_adaptive_graphics)
+        _adaptive_graphics.setup(get_viewport(), quality)
 
         # broadcast post-processing (vignette + chromatic aberration + grain)
         # between the 3D world and the HUD — skipped on LOW quality
