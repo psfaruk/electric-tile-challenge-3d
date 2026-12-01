@@ -211,3 +211,13 @@ shaders hit two Godot engine traps found by render-histogram evidence
 (unshaded additive ignores EMISSION — color must live in ALBEDO; fragment
 VERTEX is view-space — the fade now comes from a vertex-stage varying).
 VLM verdict on the final renders: APPROVED.
+
+
+# v3.1 Cinematic Graphics Upgrade — active branch
+
+## Phase G1 — Android adaptive render resolution (implementation landed; validation pending)
+- Added `scripts/game/graphics_adaptive.gd`: Android-only controller for MEDIUM/HIGH. It waits 8 seconds, samples 2-second windows, steps 3D render scale down by 0.05 after two sustained low-FPS windows, and restores one step after three recovery windows. MEDIUM is bounded to 0.68–0.85; HIGH to 0.78–1.00.
+- Integrated the controller into gameplay without changing the saved quality preference, lighting/effect set, level logic, touch input, or desktop/CI behavior. LOW remains fixed at 0.70.
+- Documented the behavior and the need for real-device profiling in `docs/ANDROID_PERFORMANCE_REPORT.md`.
+- Branch: `feat/cinematic-graphics-upgrade`; draft PR: #1. Main remains untouched.
+- **Not marked complete:** Godot import/syntax, 50-level validation, gameplay smoke, touch E2E, APK export, and Android thermal/FPS profiling must pass before this phase is accepted.
