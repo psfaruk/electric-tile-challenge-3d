@@ -39,6 +39,23 @@ writing one instance color only on change; arcs are 8-pool one-shots.
 - Stable 30 FPS on low-end (2 GB RAM, PowerVR/Mali-4xx class) at LOW profile.
 - 60 FPS on capable devices at MEDIUM/HIGH.
 
+## Runtime adaptive resolution (v3.1 graphics branch)
+
+On Android only, MEDIUM and HIGH keep their selected lighting/effect set but
+monitor sustained frame rate after an 8-second warm-up. If two consecutive
+2-second windows fall below the target, 3D render scale steps down by 0.05
+(to 0.68 on MEDIUM or 0.78 on HIGH). Three consecutive windows above 56 FPS
+restore one step, up to the preset's normal scale (0.85 / 1.00). This
+hysteresis prevents rapid resolution oscillation. LOW remains fixed at 0.70.
+The saved graphics preference is never overwritten, and desktop/CI runs are
+not affected. This is a protective resolution adjustment, not a claim that
+all devices achieve a particular FPS; real-device profiling is still needed.
+**Known limitation:** Godot 4.3 does not expose a simple portable per-frame GPU
+utilization signal here, so FPS is only a proxy. A CPU-bound slowdown can also
+trigger a small resolution reduction even when GPU load is not the bottleneck;
+the bounded scale range and hysteresis limit the visual impact. Device testing
+must confirm whether this trade-off is beneficial on target phones.
+
 ## How to measure on your phone (user step)
 
 1. Install the APK, Settings → GRAPHICS QUALITY: test LOW / MEDIUM / HIGH.
